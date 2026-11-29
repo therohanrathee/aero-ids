@@ -7,14 +7,14 @@
         "precision": 0.9921671018276762,
         "recall": 1.0,
         "f1": 0.9960681520314548,
-        "latency_ms": 0.17770676750184142
+        "latency_ms": 0.1457468220338985
     },
     "jamming_flight": {
         "accuracy": 1.0,
         "precision": 1.0,
         "recall": 1.0,
         "f1": 1.0,
-        "latency_ms": 0.03270797608842755
+        "latency_ms": 0.02294252402436218
     },
     "benign_flight": {
         "accuracy": 1.0,

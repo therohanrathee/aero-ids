@@ -265,7 +265,7 @@ def main():
         ax.set_xlabel('Flight Time (seconds)', fontsize=10)
         ax.set_ylim(-0.05, 1.05)
         ax.grid(True, alpha=0.3)
-        ax.legend(loc='upper right', fontsize=9.5)
+        ax.legend(loc='upper left', fontsize=9.5)
         
     plt.tight_layout()
     output_png = 'results/sim_vs_real_comparison_timeline.png'

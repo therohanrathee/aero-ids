@@ -156,7 +156,7 @@ def main():
     ax1.set_xlabel('Flight Time (seconds)', fontsize=10)
     ax1.set_ylim(-0.05, 1.05)
     ax1.grid(True, alpha=0.3)
-    ax1.legend(loc='upper right', fontsize=9)
+    ax1.legend(loc='upper left', fontsize=9)
     
     # Subplot 2: Jamming Flight
     time_j_sec = (ts_j - ts_j[0]) / 1e6
@@ -168,7 +168,7 @@ def main():
     ax2.set_xlabel('Flight Time (seconds)', fontsize=10)
     ax2.set_ylim(-0.05, 1.05)
     ax2.grid(True, alpha=0.3)
-    ax2.legend(loc='upper right', fontsize=9)
+    ax2.legend(loc='upper left', fontsize=9)
     
     # Subplot 3: Benign Flight
     time_b_sec = (ts_b - ts_b[0]) / 1e6
@@ -179,7 +179,7 @@ def main():
     ax3.set_xlabel('Flight Time (seconds)', fontsize=10)
     ax3.set_ylim(-0.05, 1.05)
     ax3.grid(True, alpha=0.3)
-    ax3.legend(loc='upper right', fontsize=9)
+    ax3.legend(loc='upper left', fontsize=9)
     
     plt.tight_layout()
     output_png = 'results/sim_to_real_flight_detection_timeline.png'
