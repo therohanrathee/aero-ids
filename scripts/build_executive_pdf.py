@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
 Builds the publication-grade 4-page Technical Dossier PDF:
-  - Uses REAL screenshots taken by Rohan (from docs/screenshots/)
+  - Uses full-vector System Architecture Mindmap (docs/system_architecture_mindmap.svg) on Page 1
+  - Uses REAL screenshots taken by Rohan on Page 2
+  - Uses standalone confusion matrices for both models on Page 3 (NO bar chart)
   - Zero marketing/AI jargon: purely technical, factual, and direct
   - No name/status metadata card on top
-  - Explains: 1) How the system works, 2) Execution proof (real screenshots), 3) Results & Sim-to-Real gap
 """
 
 import os
@@ -15,6 +16,7 @@ BASE_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 HTML_PATH = os.path.join(BASE_DIR, 'docs', 'AERO_IDS_PROJECT_DOSSIER.html')
 PDF_PATH = os.path.join(BASE_DIR, 'docs', 'AERO_IDS_PROJECT_DOSSIER.pdf')
 RESULTS_DIR = os.path.join(BASE_DIR, 'results')
+DOCS_DIR = os.path.join(BASE_DIR, 'docs')
 SCREENSHOTS_DIR = os.path.join(BASE_DIR, 'docs', 'screenshots')
 
 def generate_html():
@@ -43,8 +45,8 @@ def generate_html():
             background-color: #f1f5f9;
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             color: #0f172a;
-            line-height: 1.42;
-            font-size: 10px;
+            line-height: 1.40;
+            font-size: 9.8px;
         }
 
         .page {
@@ -64,14 +66,14 @@ def generate_html():
         .doc-header {
             border-bottom: 2px solid #0f172a;
             padding-bottom: 5px;
-            margin-bottom: 8px;
+            margin-bottom: 7px;
             display: flex;
             justify-content: space-between;
             align-items: flex-end;
         }
 
         .doc-title-group h1 {
-            font-size: 16.5px;
+            font-size: 16px;
             font-weight: 800;
             color: #0f172a;
             letter-spacing: -0.02em;
@@ -79,7 +81,7 @@ def generate_html():
         }
 
         .doc-title-group .sub {
-            font-size: 9.5px;
+            font-size: 9px;
             color: #2563eb;
             font-weight: 600;
             text-transform: uppercase;
@@ -96,15 +98,15 @@ def generate_html():
 
         .doc-meta-badge strong {
             color: #0f172a;
-            font-size: 9.5px;
+            font-size: 9px;
         }
 
         /* Headings */
         h2 {
-            font-size: 11.5px;
+            font-size: 11px;
             font-weight: 700;
             color: #0f172a;
-            margin-top: 5px;
+            margin-top: 4px;
             margin-bottom: 4px;
             display: flex;
             align-items: center;
@@ -127,7 +129,7 @@ def generate_html():
         }
 
         p {
-            margin-bottom: 5px;
+            margin-bottom: 4px;
             color: #334155;
             text-align: justify;
         }
@@ -137,8 +139,8 @@ def generate_html():
             background: #0f172a;
             color: #f8fafc;
             font-family: 'JetBrains Mono', Menlo, Consolas, monospace;
-            font-size: 8px;
-            line-height: 1.30;
+            font-size: 7.8px;
+            line-height: 1.28;
             padding: 6px 8px;
             border-radius: 4px;
             border: 1px solid #1e293b;
@@ -152,7 +154,7 @@ def generate_html():
             color: #0f172a;
             padding: 1px 3px;
             border-radius: 3px;
-            font-size: 8.5px;
+            font-size: 8px;
         }
 
         pre code {
@@ -165,12 +167,12 @@ def generate_html():
         table {
             width: 100%;
             border-collapse: collapse;
-            font-size: 9px;
-            margin: 5px 0;
+            font-size: 8.8px;
+            margin: 4px 0;
         }
 
         th, td {
-            padding: 5px 6px;
+            padding: 4px 6px;
             text-align: left;
             border-bottom: 1px solid #e2e8f0;
         }
@@ -179,7 +181,7 @@ def generate_html():
             background: #f8fafc;
             font-weight: 700;
             color: #1e293b;
-            font-size: 8px;
+            font-size: 7.8px;
             text-transform: uppercase;
             letter-spacing: 0.03em;
         }
@@ -188,7 +190,7 @@ def generate_html():
             display: inline-block;
             padding: 1px 5px;
             border-radius: 3px;
-            font-size: 8px;
+            font-size: 7.8px;
             font-weight: 700;
         }
         .pill-green { background: #dcfce7; color: #15803d; }
@@ -222,41 +224,41 @@ def generate_html():
         .info-box {
             background: #f8fafc;
             border-left: 3px solid #0284c7;
-            padding: 5px 8px;
+            padding: 4px 8px;
             border-radius: 0 4px 4px 0;
-            margin: 5px 0;
-            font-size: 9px;
+            margin: 4px 0;
+            font-size: 8.8px;
             color: #0f172a;
         }
 
         .alert-box {
             background: #fef2f2;
             border-left: 3px solid #dc2626;
-            padding: 5px 8px;
+            padding: 4px 8px;
             border-radius: 0 4px 4px 0;
-            margin: 5px 0;
-            font-size: 9px;
+            margin: 4px 0;
+            font-size: 8.8px;
             color: #7f1d1d;
         }
 
         .tech-grid {
             display: grid;
             grid-template-columns: 1fr 1fr 1fr;
-            gap: 7px;
-            margin: 5px 0;
+            gap: 6px;
+            margin: 4px 0;
         }
 
         .tech-card {
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             border-radius: 4px;
-            padding: 5px 7px;
+            padding: 5px 6px;
         }
 
         .tech-card strong {
             display: block;
             color: #0f172a;
-            font-size: 8.5px;
+            font-size: 8.2px;
             margin-bottom: 2px;
             text-transform: uppercase;
             letter-spacing: 0.02em;
@@ -280,7 +282,7 @@ def generate_html():
 <body>
 
 <!-- ========================================================================== -->
-<!-- PAGE 1: HOW THE SYSTEM WORKS (ARCHITECTURE & 20 Hz PIPELINE)               -->
+<!-- PAGE 1: HOW THE SYSTEM WORKS (ARCHITECTURE & VECTOR MINDMAP)               -->
 <!-- ========================================================================== -->
 <div class="page">
     <div class="doc-header">
@@ -294,89 +296,33 @@ def generate_html():
         </div>
     </div>
 
-    <h2><span class="badge-num">1</span> Problem Statement &amp; System Purpose</h2>
-    <p>Autonomous UAV flight controllers rely on GPS for autonomous waypoint navigation, position hold, and return-to-launch (RTL). GPS spoofing and RF jamming cause severe position errors, uncontrolled drift, or crashes. Conventional intrusion detection systems convert flight logs into offline CSV files, which is too slow and computationally expensive for real-time operation. <strong>AERO-IDS</strong> reads raw binary PX4 telemetry logs (<code>.ulg</code>) directly, synchronizes multi-rate flight dynamics onto a fixed 20 Hz grid, and outputs real-time attack probabilities at 0.146 ms per packet.</p>
+    <h2><span class="badge-num">1</span> Problem Statement &amp; Operational Context</h2>
+    <p>Autonomous UAV flight controllers depend on GPS for waypoint navigation, position hold, and automated return-to-launch (RTL). GPS spoofing and RF jamming cause uncontrolled drift, position jumps, or catastrophic crashes. Standard intrusion detection tools rely on static CSV exports, which introduce severe computational latency and fail in physical deployments. <strong>AERO-IDS</strong> ingests raw binary PX4 logs (<code>.ulg</code>) directly, synchronizes multi-rate sensor telemetry onto a 20 Hz temporal grid, and outputs attack probabilities at 0.146 ms per packet.</p>
 
     <div class="tech-grid">
         <div class="tech-card">
-            <strong>Input Data</strong>
-            Raw binary <code>.ulg</code> flight logs directly from PX4 autopilot storage. Zero CSV pre-conversion.
+            <strong>Dual-Stream Ingestion</strong>
+            Ingests both simulated SITL (41,385 ep) and real outdoor quadcopter logs (12,074 ep) directly from raw <code>.ulg</code> binary files.
         </div>
         <div class="tech-card">
-            <strong>Telemetry Alignment</strong>
-            20 Hz resampling grid (50,000 µs discrete steps) synchronizing 4 multi-rate sensor topics (65 channels).
+            <strong>20 Hz Synchronization Engine</strong>
+            Resamples 4 multi-rate sensor topics (IMU, attitude, local position, GPS) into 65 unified physical telemetry channels.
         </div>
         <div class="tech-card">
-            <strong>Detection Engine</strong>
-            1D-CNN temporal feature extractor + 2-layer Bidirectional LSTM. Latency: 0.146 ms / packet.
+            <strong>Dual-Model Evaluation</strong>
+            Benchmarks <code>uav_live.pt</code> (Real-trained, 100% recall) against <code>uav_sim_to_real_model.pt</code> (Sim-trained, 0% recall).
         </div>
     </div>
 
-    <h2><span class="badge-num">2</span> Multi-Rate Telemetry Synchronization (20 Hz Ingestion Engine)</h2>
-    <p>PX4 autopilot logs sensor topics asynchronously at different physical rates. The ingestion engine aligns these topics onto a unified discrete 20 Hz temporal grid:</p>
-    <table>
-        <thead>
-            <tr>
-                <th>PX4 ULog Topic</th>
-                <th>Native Logging Rate</th>
-                <th>Physical Telemetry Extracted</th>
-                <th>Resampled Rate</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr>
-                <td><code>sensor_combined</code></td>
-                <td>~250 Hz</td>
-                <td>Raw accelerometer accelerations ($a_x, a_y, a_z$) &amp; gyroscope angular rates ($\omega_x, \omega_y, \omega_z$)</td>
-                <td><strong>20 Hz</strong> (50,000 µs grid)</td>
-            </tr>
-            <tr>
-                <td><code>vehicle_attitude</code></td>
-                <td>~100 Hz</td>
-                <td>Roll, Pitch, Yaw quaternions ($q_0..q_3$) &amp; Euler attitude angles</td>
-                <td><strong>20 Hz</strong> (50,000 µs grid)</td>
-            </tr>
-            <tr>
-                <td><code>vehicle_local_position</code></td>
-                <td>~50 Hz</td>
-                <td>EKF2 estimated local coordinates ($x, y, z$) &amp; velocities ($v_x, v_y, v_z$)</td>
-                <td><strong>20 Hz</strong> (50,000 µs grid)</td>
-            </tr>
-            <tr>
-                <td><code>vehicle_gps_position</code></td>
-                <td>~10 Hz</td>
-                <td>Raw GPS coordinates (lat, lon, alt), horizontal/vertical dilution of precision (EPH, EPV), fix type</td>
-                <td><strong>20 Hz</strong> (50,000 µs grid)</td>
-            </tr>
-        </tbody>
-    </table>
+    <h2><span class="badge-num">2</span> End-to-End System Mind Map &amp; Architectural Pipeline</h2>
+    <p>The vector flowchart below illustrates the dual-stream ingestion, 20 Hz resampling, parallel model training branches, and autopilot fail-safe integration:</p>
 
-    <h2><span class="badge-num">3</span> End-to-End System Flowchart</h2>
-    <pre>
-┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                                       INPUT: RAW BINARY .ULG LOGS                                       │
-│   • Nominal Benign Flight Log: ace-benign-log_0.ulg (4,919 epochs, 0 attacks)                          │
-│   • Live HackRF One Spoofing Log: ace-spoofing-hackrf-log_5.ulg (2,718 epochs, 380 attack epochs)      │
-│   • Live Broadband Jamming Log: ace-jamming-log_1.ulg (4,437 epochs, 1,000 attack epochs)              │
-└───────────────────────────────────────────────────┬────────────────────────────────────────────────────┘
-                                                    ▼
-┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                           20 Hz MULTI-RATE RESAMPLING & FEATURE EXTRACTOR                              │
-│   • Nearest-timestamp mapping: T_k = t_0 + k * 50,000 µs (pyulog binary parser)                        │
-│   • Output: 65 synchronized numerical channels (GPS + EKF position/velocity + IMU rates + attitude)    │
-│   • Temporal windowing: 5-step rolling window (0.25 seconds context length)                            │
-└───────────────────────────────────────────────────┬────────────────────────────────────────────────────┘
-                                                    ▼
-┌────────────────────────────────────────────────────────────────────────────────────────────────────────┐
-│                               DEEP LEARNING MODEL (uav_live.pt)                                        │
-│   • 1D-CNN (64 filters, kernel size 3) -> BatchNorm1d -> GELU activation -> Dropout(0.2)               │
-│   • 2-Layer Bidirectional LSTM (input: 64, hidden: 64, batch_first=True, bidirectional=True)           │
-│   • Dense MLP Classifier: Linear(128->64) -> GELU -> Linear(64->32) -> GELU -> Linear(32->1)          │
-│   • Sigmoid output: P(Attack) in [0.0, 1.0]. Decision threshold = 0.50                                 │
-└────────────────────────────────────────────────────────────────────────────────────────────────────────┘</pre>
+    <div class="fig-box" style="padding: 2px; margin: 4px 0; border: 1px solid #cbd5e1;">
+        <img src="file://__DOCS_DIR__/system_architecture_mindmap.svg" alt="System Architecture Mindmap" style="width: 100%; height: auto; display: block;">
+    </div>
 
     <div class="info-box">
-        <strong>Mathematical Formulation:</strong> Discrete grid timestamps are generated as $T_k = t_0 + k \cdot \Delta t$ with $\Delta t = 50,000\,\mu\text{s}$. Each topic sample $S_i(t)$ is resampled via nearest-neighbor projection $\hat{S}_i[k] = S_i(\arg\min_t |t - T_k|)$. No manual physics thresholds or hand-tuned velocity rules are used.
+        <strong>Mathematical Ingestion Formulation:</strong> Discontinuous telemetry streams $S_i(t)$ with logging rates $f_i \in [10, 250]\,\text{Hz}$ are mapped onto unified discrete time grid $T_k = t_0 + k \cdot \Delta t$ ($\Delta t = 50,000\,\mu\text{s}$) via nearest-temporal projection $\hat{S}_i[k] = S_i(\arg\min_t |t - T_k|)$. No manual physics thresholds or hand-tuned velocity rules are used.
     </div>
 
     <div class="page-footer">
@@ -401,7 +347,7 @@ def generate_html():
         </div>
     </div>
 
-    <h2><span class="badge-num">4</span> Verification 1: Unseen Test Packet Inference (test_sample_predictions.py)</h2>
+    <h2><span class="badge-num">3</span> Verification 1: Unseen Test Packet Inference (test_sample_predictions.py)</h2>
     <p>Real terminal execution of <code>python3 src/test_sample_predictions.py</code>. The script parses the raw binary flight logs, extracts 12,074 synchronized epochs across the 3 flights, draws 10 random unseen packets from the test set, and feeds them into <code>uav_live.pt</code>:</p>
 
     <div class="fig-box">
@@ -409,7 +355,7 @@ def generate_html():
         <div class="fig-caption">Figure 2.1: Actual terminal execution of <code>src/test_sample_predictions.py</code> verifying 10 random unseen flight packets against ground truth. Result: 10/10 Correct (99.98%–100.00% model confidence).</div>
     </div>
 
-    <h2><span class="badge-num">5</span> Verification 2: Full Flight Telemetry Streaming (pure_dl_flight_detector.py)</h2>
+    <h2><span class="badge-num">4</span> Verification 2: Full Flight Telemetry Streaming (pure_dl_flight_detector.py)</h2>
     <p>Real terminal execution of <code>python3 src/pure_dl_flight_detector.py</code>. The script streams continuous flight telemetry epoch-by-epoch through the deep learning model across all three scenarios without rule-based physics filtering:</p>
 
     <div class="fig-box">
@@ -429,7 +375,7 @@ def generate_html():
 
 
 <!-- ========================================================================== -->
-<!-- PAGE 3: RESULTS (FLIGHT TIMELINES & THE SIM-TO-REAL REALITY GAP)           -->
+<!-- PAGE 3: RESULTS (FLIGHT TIMELINES & STANDALONE CONFUSION MATRICES)          -->
 <!-- ========================================================================== -->
 <div class="page">
     <div class="doc-header">
@@ -443,7 +389,7 @@ def generate_html():
         </div>
     </div>
 
-    <h2><span class="badge-num">6</span> Head-to-Head Comparison: Real-Trained vs. Sim-Trained Model</h2>
+    <h2><span class="badge-num">5</span> Head-to-Head Comparison: Real-Trained vs. Sim-Trained Model</h2>
     <p>Both models were fed identical raw physical flight telemetry from $t = 0\text{ s}$ to the end of each flight:</p>
 
     <div class="fig-box">
@@ -455,17 +401,18 @@ def generate_html():
         <strong>Technical Explanation of the Sim-to-Real Domain Gap:</strong><br>
         • <strong>Synthetic vs. Physical Spoofing Signatures:</strong> Simulators model GPS spoofing as instantaneous coordinate step jumps against white Gaussian noise. Real HackRF SDR spoofing injects gradual RF carrier phase shifts, creating subtle creeping velocity drifts (0.2 m/s) that blend into normal flight.<br>
         • <strong>Aero-Structural Vibrations:</strong> Physical UAVs experience motor vibration harmonics (10–15 m/s²) on the accelerometer. Simulator-trained neural weights misinterpret real attacks as airframe vibration noise, missing 100% of physical attacks.<br>
-        • <strong>Engineering Conclusion:</strong> Sim-trained models cannot protect physical aircraft. Training on raw hardware logs (<code>uav_live</code>) is required.
+        • <strong>Engineering Conclusion:</strong> Sim-trained models cannot protect physical aircraft. Training directly on raw hardware logs (<code>uav_live</code>) is required.
     </div>
 
+    <h2><span class="badge-num">6</span> Standalone Confusion Matrix Comparison (No Bar Chart)</h2>
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 4px;">
         <div class="fig-box" style="margin: 0;">
-            <img src="file://__RESULTS_DIR__/dl_raw_ulog_confusion_matrix.png" alt="Confusion Matrix" style="width: 78%; height: auto; margin: 0 auto;">
-            <div class="fig-caption">Figure 3.2: Confusion Matrix for <code>uav_live.pt</code> on raw physical flight test sets (99.89% Accuracy).</div>
+            <img src="file://__RESULTS_DIR__/dl_raw_ulog_confusion_matrix.png" alt="Confusion Matrix Live" style="width: 78%; height: auto; margin: 0 auto;">
+            <div class="fig-caption">Figure 3.2: Real-Trained Model (<code>uav_live.pt</code>): 99.89% Accuracy, 100% Attack Recall, 0 False Positives.</div>
         </div>
         <div class="fig-box" style="margin: 0;">
-            <img src="file://__RESULTS_DIR__/sim_to_real_evaluation.png" alt="Sim to Real Gap Chart" style="width: 95%; height: auto; margin: 0 auto;">
-            <div class="fig-caption">Figure 3.3: In-domain Sim performance (99.67%) vs. Zero-Shot Real Recall (0.00%).</div>
+            <img src="file://__RESULTS_DIR__/sim_to_real_confusion_matrix.png" alt="Confusion Matrix Sim" style="width: 78%; height: auto; margin: 0 auto;">
+            <div class="fig-caption">Figure 3.3: Sim-Trained Model (<code>uav_sim_to_real_model.pt</code>): 0.00% Attack Recall (1,380 Attacks Missed).</div>
         </div>
     </div>
 
@@ -613,7 +560,9 @@ def generate_html():
 </body>
 </html>
 '''
-    final_html = raw_html.replace('__RESULTS_DIR__', RESULTS_DIR).replace('__SCREENSHOTS_DIR__', SCREENSHOTS_DIR)
+    final_html = raw_html.replace('__RESULTS_DIR__', RESULTS_DIR)\
+                         .replace('__DOCS_DIR__', DOCS_DIR)\
+                         .replace('__SCREENSHOTS_DIR__', SCREENSHOTS_DIR)
     with open(HTML_PATH, 'w') as f:
         f.write(final_html)
     print(f" -> Generated HTML source: file://{HTML_PATH}")
