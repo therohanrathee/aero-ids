@@ -322,7 +322,7 @@ def generate_html():
     </div>
 
     <div class="info-box">
-        <strong>Mathematical Ingestion Formulation:</strong> Discontinuous telemetry streams $S_i(t)$ with logging rates $f_i \in [10, 250]\,\text{Hz}$ are mapped onto unified discrete time grid $T_k = t_0 + k \cdot \Delta t$ ($\Delta t = 50,000\,\mu\text{s}$) via nearest-temporal projection $\hat{S}_i[k] = S_i(\arg\min_t |t - T_k|)$. No manual physics thresholds or hand-tuned velocity rules are used.
+        <strong>Mathematical Ingestion Formulation:</strong> Asynchronous telemetry streams <i>S<sub>i</sub>(t)</i> with heterogeneous logging rates <i>f<sub>i</sub></i> &isin; [10, 250] Hz are mapped onto a unified discrete 20 Hz time grid <i>T<sub>k</sub></i> = <i>t</i><sub>0</sub> + <i>k</i> &middot; &Delta;<i>t</i> (&Delta;<i>t</i> = 50,000 &mu;s) via nearest-temporal projection <i>S&#770;<sub>i</sub>[k]</i> = <i>S<sub>i</sub></i>(arg min<sub><i>t</i></sub> |<i>t</i> &minus; <i>T<sub>k</sub></i>|). No manual physics thresholds or hand-tuned velocity rules are used.
     </div>
 
     <div class="page-footer">
@@ -390,11 +390,11 @@ def generate_html():
     </div>
 
     <h2><span class="badge-num">5</span> Head-to-Head Comparison: Real-Trained vs. Sim-Trained Model</h2>
-    <p>Both models were fed identical raw physical flight telemetry from $t = 0\text{ s}$ to the end of each flight:</p>
+    <p>Both models were fed identical raw physical flight telemetry from <i>t</i> = 0 s to the end of each flight:</p>
 
     <div class="fig-box">
         <img src="file://__RESULTS_DIR__/sim_vs_real_comparison_timeline.png" alt="Sim vs Real Comparison Timeline" style="width: 86%; height: auto; margin: 0 auto;">
-        <div class="fig-caption">Figure 3.1: Continuous flight detection timelines ($t = 0$ to end). Blue: <code>uav_live.pt</code> (Real-trained, 100% caught). Red dashed: <code>uav_sim_to_real_model.pt</code> (Sim-trained, 0% caught on real attacks due to the simulation reality gap).</div>
+        <div class="fig-caption">Figure 3.1: Continuous flight detection timelines (<i>t</i> = 0 s to end). Blue: <code>uav_live.pt</code> (Real-trained, 100% caught). Red dashed: <code>uav_sim_to_real_model.pt</code> (Sim-trained, 0% caught on real attacks due to the simulation reality gap).</div>
     </div>
 
     <div class="alert-box">
