@@ -453,8 +453,8 @@ def main():
     history = train_model(model, train_loader, test_loader, criterion, optimizer, scheduler, device, epochs=25)
     
     os.makedirs('/Users/rohan/Projects/Drone Sim/models', exist_ok=True)
-    torch.save(model.state_dict(), '/Users/rohan/Projects/Drone Sim/models/uav_dl_raw_ulog_detector.pt')
-    print(" Trained Model Saved: file:///Users/rohan/Projects/Drone%20Sim/models/uav_dl_raw_ulog_detector.pt")
+    torch.save(model.state_dict(), '/Users/rohan/Projects/Drone Sim/models/uav_benchmark.pt')
+    print(" Trained Model Saved: file:///Users/rohan/Projects/Drone%20Sim/models/uav_benchmark.pt")
     
     evaluate_and_plot(model, test_loader, device, history)
 

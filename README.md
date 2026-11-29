@@ -336,10 +336,10 @@ flowchart TD
 ```
 aero-ids/
 ├── models/
-│   ├── uav_dl_pure_model.pt          # Production PyTorch weights (1D-CNN + BiLSTM)
-│   ├── uav_dl_raw_ulog_detector.pt   # Checkpoint trained directly on raw .ulg
-│   ├── uav_dl_pure_scaler.joblib     # StandardScaler fitted on 72 raw ulog channels
-│   └── uav_dl_pure_features.joblib   # 72 selected physical sensor feature names
+│   ├── uav_live.pt                   # Live Flight Stream Watchdog weights (1D-CNN + BiLSTM)
+│   ├── uav_benchmark.pt              # Academic Benchmark Model checkpoint (Raw .ulg holdout)
+│   ├── uav_live_scaler.joblib        # StandardScaler fitted on clean physical channels
+│   └── uav_live_features.joblib      # Selected physical sensor feature names
 │
 ├── results/
 │   ├── dl_raw_ulog_metrics.json      # Complete quantitative metrics JSON

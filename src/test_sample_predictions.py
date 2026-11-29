@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Interactive Test Script: Run live inferences on unseen flight packets
-using the trained Deep Learning Model (models/uav_dl_raw_ulog_detector.pt).
+using the trained Deep Learning Model (models/uav_benchmark.pt).
 """
 
 import torch
@@ -39,7 +39,7 @@ def main():
     # Load Model
     device = torch.device('mps' if torch.backends.mps.is_available() else 'cpu')
     model = UAV_RawULog_CNN_BiLSTM(num_features=D, seq_len=T).to(device)
-    model.load_state_dict(torch.load('/Users/rohan/Projects/Drone Sim/models/uav_dl_raw_ulog_detector.pt', map_location=device))
+    model.load_state_dict(torch.load('/Users/rohan/Projects/Drone Sim/models/uav_benchmark.pt', map_location=device))
     model.eval()
     
     print("\nTaking 10 random flight packets from unseen test set...\n")

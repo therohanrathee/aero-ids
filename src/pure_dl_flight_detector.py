@@ -120,9 +120,9 @@ def create_sequences(X, y=None, window_size=5):
 # ==============================================================================
 
 def train_or_load_clean_dl_model(device):
-    model_path = '/Users/rohan/Projects/Drone Sim/models/uav_dl_pure_model.pt'
-    scaler_path = '/Users/rohan/Projects/Drone Sim/models/uav_dl_pure_scaler.joblib'
-    features_path = '/Users/rohan/Projects/Drone Sim/models/uav_dl_pure_features.joblib'
+    model_path = '/Users/rohan/Projects/Drone Sim/models/uav_live.pt'
+    scaler_path = '/Users/rohan/Projects/Drone Sim/models/uav_live_scaler.joblib'
+    features_path = '/Users/rohan/Projects/Drone Sim/models/uav_live_features.joblib'
     
     ulg_b = '/Users/rohan/Projects/Drone Sim/UAVAttackData/Live GPS Spoofing and Jamming/Benign Flight/ace-benign-log_0_2033-8-19-16-27-30.ulg'
     ulg_j = '/Users/rohan/Projects/Drone Sim/UAVAttackData/Live GPS Spoofing and Jamming/GPS Jamming/ace-jamming-log_1_2033-8-19-16-46-46.ulg'
